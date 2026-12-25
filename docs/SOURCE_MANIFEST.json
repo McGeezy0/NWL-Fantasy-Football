@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "project": "NWL-001 \u2014 Nutsack Weiner League",
+  "assignment_id": "NWL-001-GROK-DEV-001-L2",
+  "author": "LYRA",
+  "version": "v1.1",
+  "date": "2026-12-24",
+  "freeze_root": "/workspace/nwl-001-team-grok/v1.1/",
+  "manifest_scope": "Includes all delivered application, asset, and technical documentation files in v1.1/ excluding docs/SOURCE_MANIFEST.json and docs/LYRA_NWL-001-GROK-DEV-001-L2_2026-12-24_v1.1.txt to avoid cryptographic self-hashing circularity. Exact SHA-256 hashes for those two files are recorded in the SOP-001 report and delivery handoff.",
+  "file_count": 11,
+  "files": [
+    {
+      "path": "assets/NWL-logo-primary.svg",
+      "bytes": 364,
+      "sha256": "8e6a7bd2f6d0971005a15f7e1ad6ba73bacfcd895d9606eade40305ddd545d77"
+    },
+    {
+      "path": "assets/ORION-stadium.extracted-from-flagship.svg",
+      "bytes": 1742,
+      "sha256": "0d45d774b7bad1682b24b7e26fccb88c280d54b2d95d60952a6a9f3c80e746e1"
+    },
+    {
+      "path": "assets/helmet-reference.webp",
+      "bytes": 56270,
+      "sha256": "442abc98e79a9ad7aad78e7272453758a5269803f913e07bbe8bd638bd0f2722"
+    },
+    {
+      "path": "css/styles.css",
+      "bytes": 34636,
+      "sha256": "241814348d17db9ceafa144064dba229ccb65fcc1f34e5b5012dc227b2a7c9cf"
+    },
+    {
+      "path": "docs/ARCHITECTURE_AND_ROADMAP.md",
+      "bytes": 7616,
+      "sha256": "df0e18b52fe2a9eaed6a8eac0750a6a02a08398554349e355d641a7809b9037b"
+    },
+    {
+      "path": "docs/BACKLOG.md",
+      "bytes": 4995,
+      "sha256": "962908f7875c43b20d2c159cc3c0068865ddf2e25b6c81dd902cdb5f5773bbf0"
+    },
+    {
+      "path": "index.html",
+      "bytes": 35390,
+      "sha256": "9e52e39bd7d38da12d3c6e618dcc0056b64c00a88cf5c8ba8c059fc6d86152b5"
+    },
+    {
+      "path": "js/app.js",
+      "bytes": 43819,
+      "sha256": "7bd9b5b50f82cdeb5bdb308b719827b521b272f75acfe2bcf1ed95f138ab4d40"
+    },
+    {
+      "path": "js/domain.js",
+      "bytes": 9166,
+      "sha256": "ccc012b117df697d902b5ac8711f0939f480249c45309c96c69d76f1913984a3"
+    },
+    {
+      "path": "js/fixtures.js",
+      "bytes": 15964,
+      "sha256": "553966dba330e41e3f65186e8c2cc30b1fb7a8660c86b7faecad48152b588f1e"
+    },
+    {
+      "path": "js/store.js",
+      "bytes": 1436,
+      "sha256": "ca4d30566a9dc9cca37ed093737a50651a9e7528e15150195724cc5bf098ab36"
+    }
+  ]
+}

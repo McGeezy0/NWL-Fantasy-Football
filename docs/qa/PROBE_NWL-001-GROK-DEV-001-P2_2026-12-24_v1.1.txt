@@ -1,0 +1,135 @@
+================================================================================
+NOVA MERIDIAN — TEAM GROK — INDEPENDENT QA RETEST REPORT (SOP-001)
+================================================================================
+File Name : PROBE_NWL-001-GROK-DEV-001-P2_2026-12-24_v1.1.txt
+Role      : PROBE - QA (Independent Quality Assurance Director, Team Grok)
+Project   : NWL-001 (Nutsack Weiner League Nonproduction Website v1.1)
+Ref       : Assignment NWL-001-GROK-DEV-001-P2 / CEO Directive NWL-001-GROK-DEV-001
+Date      : 2026-12-24 (America/Los_Angeles, UTC-8)
+Version   : v1.1 (Retest of v1.0 QA Report PROBE_NWL-001-GROK-DEV-001-P1_2026-12-24_v1.0.txt)
+Status    : PASS (DEF-001 CLOSED; 0 Open Defects)
+================================================================================
+
+1. EXECUTIVE SUMMARY
+--------------------
+PROBE - QA executed an independent live browser retest (preinstalled headless
+Google Chrome 157.0.8103.78 via local Chrome DevTools Protocol against a local
+127.0.0.1 HTTP server) plus static diff, documentation, and SHA-256 immutability
+verification on LYRA's frozen nonproduction NWL website v1.1 in
+`/workspace/nwl-001-team-grok/v1.1/`.
+
+Disposition: PASS
+- Critical Defects : 0
+- High Defects     : 0
+- Medium Defects   : 0 (DEF-001 from v1.0 verified CLOSED)
+- Low Defects      : 0
+
+All 13 frozen `v1.1/` SHA-256 hashes matched ARES's dispatch manifest identically
+before and after testing. Frozen `v1.0/` and `sources/` remained untouched.
+DEF-001 (mobile horizontal overflow on `#ballots`) is fully resolved across
+`1440x900`, `390x844` (strict and mobile-emulated), and `320x568` (strict and
+mobile-emulated) viewports, with zero page-level horizontal overflow
+(`scrollWidth === clientWidth`) and clean inner horizontal scrolling inside
+`.table-wrap` (`overflow-x: auto`). All regression checks passed with zero
+console, page, or network errors.
+
+Scope & Authority Boundary:
+This PASS disposition is scoped nonproduction technical QA verification only.
+It does NOT constitute production release approval, architecture approval, or
+formal WCAG certification. The CEO retains sole release and deployment
+authority. Zero GitHub writes, zero Google Drive writes, zero software installs,
+$0.00 spend, and zero modifications to `v1.1/`, `v1.0/`, or `sources/` occurred.
+
+2. ARTIFACT INTEGRITY & IMMUTABILITY VERIFICATION (EXECUTED TEST)
+-----------------------------------------------------------------
+2.1 Frozen `v1.1/` (13/13 SHA-256 Hashes Verified Pre-Test and Post-Test)
+  [MATCH] index.html (UNCHANGED)
+          9e52e39bd7d38da12d3c6e618dcc0056b64c00a88cf5c8ba8c059fc6d86152b5
+  [MATCH] css/styles.css (CHANGED from v1.0)
+          241814348d17db9ceafa144064dba229ccb65fcc1f34e5b5012dc227b2a7c9cf
+  [MATCH] js/fixtures.js (UNCHANGED)
+          553966dba330e41e3f65186e8c2cc30b1fb7a8660c86b7faecad48152b588f1e
+  [MATCH] js/domain.js (UNCHANGED)
+          ccc012b117df697d902b5ac8711f0939f480249c45309c96c69d76f1913984a3
+  [MATCH] js/store.js (UNCHANGED)
+          ca4d30566a9dc9cca37ed093737a50651a9e7528e15150195724cc5bf098ab36
+  [MATCH] js/app.js (UNCHANGED)
+          7bd9b5b50f82cdeb5bdb308b719827b521b272f75acfe2bcf1ed95f138ab4d40
+  [MATCH] assets/NWL-logo-primary.svg (UNCHANGED)
+          8e6a7bd2f6d0971005a15f7e1ad6ba73bacfcd895d9606eade40305ddd545d77
+  [MATCH] assets/helmet-reference.webp (UNCHANGED)
+          442abc98e79a9ad7aad78e7272453758a5269803f913e07bbe8bd638bd0f2722
+  [MATCH] assets/ORION-stadium.extracted-from-flagship.svg (UNCHANGED)
+          0d45d774b7bad1682b24b7e26fccb88c280d54b2d95d60952a6a9f3c80e746e1
+  [MATCH] docs/ARCHITECTURE_AND_ROADMAP.md (UNCHANGED)
+          df0e18b52fe2a9eaed6a8eac0750a6a02a08398554349e355d641a7809b9037b
+  [MATCH] docs/BACKLOG.md (UNCHANGED)
+          962908f7875c43b20d2c159cc3c0068865ddf2e25b6c81dd902cdb5f5773bbf0
+  [MATCH] docs/SOURCE_MANIFEST.json (UPDATED for v1.1)
+          4c0cab68e2925471f26f784b0eafd90d0d311ba356081815b4448427733079d0
+  [MATCH] docs/LYRA_NWL-001-GROK-DEV-001-L2_2026-12-24_v1.1.txt (NEW)
+          03b28a1aae90c68219e1b1868faeaa52a4885de60836a19beb3be3178060e924
+
+2.2 Prior Frozen `v1.0/` Immutability Check
+  Verified `v1.0/css/styles.css` (`61c94cb7...`), `v1.0/docs/SOURCE_MANIFEST.json`
+  (`9375ea2c...`), and `v1.0/docs/LYRA_NWL-001-GROK-DEV-001-L1_2026-12-24_v1.0.txt`
+  (`f8ec7af1...`) remain unchanged. Prior QA report
+  `PROBE_NWL-001-GROK-DEV-001-P1_2026-12-24_v1.0.txt` (`24082574...`) preserved.
+
+3. DEFECT RETEST & CLOSURE (EXECUTED TEST + STATIC DIFF)
+--------------------------------------------------------
+[DEF-001] Mobile Horizontal Overflow on `#ballots` — VERIFIED CLOSED
+- Code Diff Verified (`v1.0/css/styles.css` -> `v1.1/css/styles.css`):
+  1. `.ballot-layout` updated to `grid-template-columns: minmax(0, 1fr);` with
+     `.ballot-layout > * { min-width: 0; }`.
+  2. Defensive `minmax(0, 1fr)` + `> * { min-width: 0; }` also applied to
+     `.keeper-layout` and `.form-grid`.
+  3. `.table-wrap` hardened with `max-width: 100%;`.
+  4. `repeat(auto-fit, minmax(250px..290px, 1fr))` grids hardened to
+     `minmax(min(Xpx, 100%), 1fr)`.
+- Live Browser Viewport Matrix (20/20 PASS — Zero Page-Level Overflow):
+  - desktop-1440 (1440x900):
+    `#flagship`, `#rulebook`, `#ballots`, `#locker-room` -> `cw: 1425, sw: 1425, overflowPage: false`
+    (`#ballots .table-wrap`: `cw: 778, sw: 778, overflowX: auto`)
+  - mobile-390-strict (390x844, `mobile: false`):
+    `#flagship`, `#rulebook`, `#ballots`, `#locker-room` -> `cw: 375, sw: 375, overflowPage: false`
+    (`#ballots .table-wrap`: `cw: 299, sw: 560, overflowX: auto, canScrollInner: true`)
+  - mobile-390-emulated (390x844, `mobile: true`):
+    `#flagship`, `#rulebook`, `#ballots`, `#locker-room` -> `cw: 390, sw: 390, iw: 390, overflowPage: false`
+    (`#ballots .table-wrap`: `cw: 314, sw: 560, overflowX: auto, canScrollInner: true`)
+  - mobile-320-strict (320x568, `mobile: false`):
+    `#flagship`, `#rulebook`, `#ballots`, `#locker-room` -> `cw: 305, sw: 305, overflowPage: false`
+    (`#ballots .table-wrap`: `cw: 229, sw: 560, overflowX: auto, canScrollInner: true`)
+  - mobile-320-emulated (320x568, `mobile: true`):
+    `#flagship`, `#rulebook`, `#ballots`, `#locker-room` -> `cw: 320, sw: 320, iw: 320, overflowPage: false`
+    (`#ballots .table-wrap`: `cw: 244, sw: 560, overflowX: auto, canScrollInner: true`)
+
+4. REGRESSION & DOCUMENTATION VERIFICATION (EXECUTED TEST + STATIC ANALYSIS)
+----------------------------------------------------------------------------
+- Assets: 26/26 `<img>` elements loaded cleanly after scrolling lazy-loaded
+  elements (`broken: 0`, `NWL-logo-primary.svg` `naturalWidth: 300`,
+  `helmet-reference.webp` `naturalWidth: 760`).
+- Network & Console Hygiene: 0 HTTP >= 400 errors, 0 console/page/log errors,
+  0 external runtime requests (all 9 unique request URLs served strictly from
+  `http://127.0.0.1:<port>/`).
+- Interactive & A11y Regression:
+  - Cast simulated vote as F01 on `BAL-2026-01 (v1.0)` -> PASS.
+  - Duplicate vote by F01 on `BAL-2026-01 (v1.0)` -> blocked with explicit
+    feedback -> PASS.
+  - Closed ballot `BAL-2026-00` submission -> blocked with explicit feedback ->
+    PASS.
+  - Pause Motion toggle activates `.motion-paused` -> PASS.
+  - All HTML/JS files and palette color tokens are byte-for-byte identical to
+    verified `v1.0/` (WCAG contrast min 8.58:1, XSS inertness, keyboard a11y,
+    and all 4 module flows preserved without regression).
+- Documentation: `v1.1/docs/SOURCE_MANIFEST.json` (11 core files with updated
+  `css/styles.css` hash `24181434...`) and
+  `v1.1/docs/LYRA_NWL-001-GROK-DEV-001-L2_2026-12-24_v1.1.txt` accurately match
+  the frozen `v1.1/` build and v1.0 QA reference.
+
+5. SIGN-OFF
+-----------
+Prepared by : PROBE - QA (Independent Quality Assurance Director, Team Grok)
+Disposition : PASS (Scoped nonproduction technical QA only; CEO holds sole
+              production release and deployment authority)
+================================================================================

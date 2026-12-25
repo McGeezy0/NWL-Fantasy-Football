@@ -1,0 +1,77 @@
+================================================================================
+SOP-001 DELIVERABLE REMEDIATION REPORT (UTF-8)
+================================================================================
+Deliverable Metadata
+- Role: LYRA
+- Project/Ref: NWL-001 / NWL-001-GROK-DEV-001-L2 (Remediation of NWL-001-GROK-DEV-001-L1)
+- Date: 2026-12-24
+- Version: v1.1
+- Status: READY FOR QA RETEST
+- Authorizing Directive: CEO Directive NWL-001-GROK-DEV-001
+- Accountable COO: ARES
+- Independent Reviewer: PROBE
+- Prior QA Report Ref: /workspace/nwl-001-team-grok/qa/PROBE_NWL-001-GROK-DEV-001-P1_2026-12-24_v1.0.txt
+  (SHA-256: 24082574d2baf276aae5c7404ef2f439212b07b38f2eaf4ad78ab637a267ecd6)
+
+--------------------------------------------------------------------------------
+1. Defect Remediation Summary (v1.0 -> v1.1)
+--------------------------------------------------------------------------------
+- DEF-001 (Medium — Mobile Horizontal Overflow on #ballots):
+  Root cause: In v1.0/css/styles.css, `.ballot-layout` used
+  `grid-template-columns: 1fr;` below 900px without `min-width: 0` on its grid
+  children, allowing the `.data-table` (`min-width: 560px`) inside `.table-wrap`
+  to expand the grid track past narrow mobile viewports (390x844 and 320x568).
+  Fix applied in v1.1/css/styles.css:
+  1. Changed `.ballot-layout` base rule to `grid-template-columns: minmax(0, 1fr);`
+     and added `.ballot-layout > * { min-width: 0; }`.
+  2. Applied the same defensive `minmax(0, 1fr)` + `> * { min-width: 0; }`
+     constraint to `.keeper-layout` and `.form-grid`.
+  3. Added `max-width: 100%;` to `.table-wrap` so wide tables scroll strictly
+     inside their own horizontal container without pushing page scrollWidth.
+  4. Hardened responsive `repeat(auto-fit, minmax(250px..290px, 1fr))` grids to
+     `minmax(min(Xpx, 100%), 1fr)` to prevent sub-320px track overflow.
+
+- Immutability & Boundaries:
+  - /workspace/nwl-001-team-grok/v1.0/ left 100% untouched (verified by SHA-256).
+  - /workspace/nwl-001-team-grok/sources/ left 100% untouched.
+  - $0.00 additional spend; zero software installs; zero GitHub/Drive writes;
+    zero live API calls; zero real member PII.
+
+--------------------------------------------------------------------------------
+2. Self-Check Verification Results (v1.1)
+--------------------------------------------------------------------------------
+- JS syntax (`node --check` on fixtures.js, domain.js, store.js, app.js): PASS
+- Domain logic unit tests (Node ESM, 10 assertions): PASS
+- Local static HTTP smoke test (`python3 -m http.server`, 10 endpoints): PASS (HTTP 200)
+- Static hygiene: 0 inline style=, 0 external runtime URLs/CDNs, UTF-8 verified
+
+--------------------------------------------------------------------------------
+3. Frozen v1.1 Artifact File Paths & Exact SHA-256 Hashes
+--------------------------------------------------------------------------------
+- /workspace/nwl-001-team-grok/v1.1/assets/NWL-logo-primary.svg (UNCHANGED from v1.0)
+  SHA-256: 8e6a7bd2f6d0971005a15f7e1ad6ba73bacfcd895d9606eade40305ddd545d77
+- /workspace/nwl-001-team-grok/v1.1/assets/ORION-stadium.extracted-from-flagship.svg (UNCHANGED from v1.0)
+  SHA-256: 0d45d774b7bad1682b24b7e26fccb88c280d54b2d95d60952a6a9f3c80e746e1
+- /workspace/nwl-001-team-grok/v1.1/assets/helmet-reference.webp (UNCHANGED from v1.0)
+  SHA-256: 442abc98e79a9ad7aad78e7272453758a5269803f913e07bbe8bd638bd0f2722
+- /workspace/nwl-001-team-grok/v1.1/css/styles.css (CHANGED from v1.0)
+  SHA-256: 241814348d17db9ceafa144064dba229ccb65fcc1f34e5b5012dc227b2a7c9cf
+- /workspace/nwl-001-team-grok/v1.1/docs/ARCHITECTURE_AND_ROADMAP.md (UNCHANGED from v1.0)
+  SHA-256: df0e18b52fe2a9eaed6a8eac0750a6a02a08398554349e355d641a7809b9037b
+- /workspace/nwl-001-team-grok/v1.1/docs/BACKLOG.md (UNCHANGED from v1.0)
+  SHA-256: 962908f7875c43b20d2c159cc3c0068865ddf2e25b6c81dd902cdb5f5773bbf0
+- /workspace/nwl-001-team-grok/v1.1/index.html (UNCHANGED from v1.0)
+  SHA-256: 9e52e39bd7d38da12d3c6e618dcc0056b64c00a88cf5c8ba8c059fc6d86152b5
+- /workspace/nwl-001-team-grok/v1.1/js/app.js (UNCHANGED from v1.0)
+  SHA-256: 7bd9b5b50f82cdeb5bdb308b719827b521b272f75acfe2bcf1ed95f138ab4d40
+- /workspace/nwl-001-team-grok/v1.1/js/domain.js (UNCHANGED from v1.0)
+  SHA-256: ccc012b117df697d902b5ac8711f0939f480249c45309c96c69d76f1913984a3
+- /workspace/nwl-001-team-grok/v1.1/js/fixtures.js (UNCHANGED from v1.0)
+  SHA-256: 553966dba330e41e3f65186e8c2cc30b1fb7a8660c86b7faecad48152b588f1e
+- /workspace/nwl-001-team-grok/v1.1/js/store.js (UNCHANGED from v1.0)
+  SHA-256: ca4d30566a9dc9cca37ed093737a50651a9e7528e15150195724cc5bf098ab36
+- /workspace/nwl-001-team-grok/v1.1/docs/SOURCE_MANIFEST.json (UPDATED for v1.1)
+  SHA-256: 4c0cab68e2925471f26f784b0eafd90d0d311ba356081815b4448427733079d0
+
+- /workspace/nwl-001-team-grok/v1.1/docs/LYRA_NWL-001-GROK-DEV-001-L2_2026-12-24_v1.1.txt
+  (This SOP-001 UTF-8 remediation report; its SHA-256 is reported in the ARES handoff message.)

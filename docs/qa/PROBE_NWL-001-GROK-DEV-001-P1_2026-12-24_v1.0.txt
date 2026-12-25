@@ -1,0 +1,198 @@
+================================================================================
+NOVA MERIDIAN — TEAM GROK — INDEPENDENT QUALITY ASSURANCE REPORT (SOP-001)
+================================================================================
+File Name : PROBE_NWL-001-GROK-DEV-001-P1_2026-12-24_v1.0.txt
+Role      : PROBE - QA (Independent Quality Assurance Director, Team Grok)
+Project   : NWL-001 (Nutsack Weiner League Nonproduction Website v1.0)
+Ref       : Assignment NWL-001-GROK-DEV-001-P1 / CEO Directive NWL-001-GROK-DEV-001
+Date      : 2026-12-24 (America/Los_Angeles, UTC-8)
+Version   : v1.0
+Status    : CONDITIONAL (1 Medium Defect; 0 Critical, 0 High, 0 Low)
+================================================================================
+
+1. EXECUTIVE SUMMARY
+--------------------
+PROBE - QA executed independent live browser verification (preinstalled headless
+Google Chrome 157.0.8103.78 via local Chrome DevTools Protocol against a local
+127.0.0.1 HTTP server) plus static code, documentation, and SHA-256 immutability
+checks on LYRA's frozen nonproduction NWL website v1.0 in
+`/workspace/nwl-001-team-grok/v1.0/`.
+
+Disposition: CONDITIONAL
+- Critical Defects : 0
+- High Defects     : 0
+- Medium Defects   : 1 (DEF-001: Mobile horizontal overflow on #ballots)
+- Low Defects      : 0
+
+All 13 frozen artifact SHA-256 hashes matched identically before and after QA.
+All four modules (Flagship Homepage, Rules & Amendment Center, Ballot Center,
+Locker Room), keyboard accessibility, Digital Gridiron WCAG contrast (minimum
+8.58:1 across all 14 palette pairings), XSS inertness, offline/zero-CDN hygiene,
+data-integrity separation, and documentation accuracy PASSED.
+
+One reproducible Medium responsive defect (DEF-001) was identified in the Ballot
+Center (`#ballots`) below 900px viewport width: `.ballot-layout` uses
+`grid-template-columns: 1fr` instead of `minmax(0, 1fr)` at `css/styles.css:1240`,
+causing the 560px `min-width` ledger `.data-table` to blow out the mobile page
+layout to `620px` wide (230px horizontal overflow at 390x844; 300px overflow at
+320x568).
+
+Scope & Authority Boundary:
+This CONDITIONAL disposition (and any subsequent PASS after remediation retest)
+is scoped nonproduction technical QA only. It does NOT constitute production
+release approval, architecture approval, or formal WCAG certification. The CEO
+retains sole release and deployment authority. Zero GitHub writes, zero Google
+Drive writes, zero software installs, $0.00 spend, and zero modifications to
+`v1.0/` or `sources/` occurred during QA.
+
+2. ARTIFACT INTEGRITY & FREEZE VERIFICATION (EXECUTED TEST)
+-----------------------------------------------------------
+All 13 files in `/workspace/nwl-001-team-grok/v1.0/` were hashed with `sha256sum`
+both pre-test and post-test. All 13 hashes matched ARES's dispatch manifest
+100% with zero drift:
+
+  [MATCH] index.html
+          9e52e39bd7d38da12d3c6e618dcc0056b64c00a88cf5c8ba8c059fc6d86152b5
+  [MATCH] css/styles.css
+          61c94cb7daedabd575106af71a76a63713991fddd9f3ea32a14891f6693b65eb
+  [MATCH] js/fixtures.js
+          553966dba330e41e3f65186e8c2cc30b1fb7a8660c86b7faecad48152b588f1e
+  [MATCH] js/domain.js
+          ccc012b117df697d902b5ac8711f0939f480249c45309c96c69d76f1913984a3
+  [MATCH] js/store.js
+          ca4d30566a9dc9cca37ed093737a50651a9e7528e15150195724cc5bf098ab36
+  [MATCH] js/app.js
+          7bd9b5b50f82cdeb5bdb308b719827b521b272f75acfe2bcf1ed95f138ab4d40
+  [MATCH] assets/NWL-logo-primary.svg
+          8e6a7bd2f6d0971005a15f7e1ad6ba73bacfcd895d9606eade40305ddd545d77
+  [MATCH] assets/helmet-reference.webp
+          442abc98e79a9ad7aad78e7272453758a5269803f913e07bbe8bd638bd0f2722
+  [MATCH] assets/ORION-stadium.extracted-from-flagship.svg
+          0d45d774b7bad1682b24b7e26fccb88c280d54b2d95d60952a6a9f3c80e746e1
+  [MATCH] docs/ARCHITECTURE_AND_ROADMAP.md
+          df0e18b52fe2a9eaed6a8eac0750a6a02a08398554349e355d641a7809b9037b
+  [MATCH] docs/BACKLOG.md
+          962908f7875c43b20d2c159cc3c0068865ddf2e25b6c81dd902cdb5f5773bbf0
+  [MATCH] docs/SOURCE_MANIFEST.json
+          9375ea2c95ce9a8bc1b66c37d2eee6bcee7b559780ee0d4bdeba5ff123341f71
+  [MATCH] docs/LYRA_NWL-001-GROK-DEV-001-L1_2026-12-24_v1.0.txt
+          f8ec7af15e1a30028e76cd72decd9af8419463cf30b0e382f3eb168e080ef8d2
+
+3. DEFECTS IDENTIFIED
+---------------------
+[DEF-001] Severity: MEDIUM | Status: OPEN
+- Area      : Responsive Layout — Ballot Center (`#ballots`) on Mobile (<900px)
+- File/Line : `/workspace/nwl-001-team-grok/v1.0/css/styles.css:1238-1243`
+              (interacting with `.data-table { min-width: 560px; }` at line 824)
+- Evidence  : Executed Test (Headless Chrome CDP at 390x844 and 320x568)
+- Observed  :
+  1. At 390x844 (`mobile: false` strict viewport), `#flagship`, `#rulebook`, and
+     `#locker-room` all reported `scrollWidth: 375, innerWidth: 390, overflow: false`.
+  2. On `#ballots`, `document.documentElement.scrollWidth` expanded to `620px`
+     (`overflow: true`, +230px beyond 390px; +300px beyond 320px).
+  3. Under Chrome mobile device emulation (`mobile: true`), Chrome zoomed the
+     entire viewport out to `innerWidth: 620, scrollWidth: 620` on `#ballots`.
+  4. Element inspection showed `.ballot-sidebar` and `.ballot-detail-card` inside
+     `.ballot-layout` stretched to `604px` wide (`right: 620px`).
+- Root Cause:
+  At desktop (`@media (min-width: 900px)`, line 1247), `.ballot-layout` defines
+  `grid-template-columns: 330px minmax(0, 1fr);`, constraining the track so
+  `.table-wrap { overflow-x: auto; }` scrolls the 560px ledger table internally.
+  Below 900px, line 1240 specifies `grid-template-columns: 1fr;` (implicit
+  `minmax(auto, 1fr)`), without `min-width: 0` on its grid children. The 560px
+  `min-width` on `.data-table` forces the mobile grid track to 604px wide.
+- Repro Steps:
+  1. Serve `/workspace/nwl-001-team-grok/v1.0/` on localhost.
+  2. Open `http://127.0.0.1:<port>/#ballots` at 390x844 viewport.
+  3. Inspect `document.documentElement.scrollWidth > window.innerWidth` (620 > 390).
+- Recommended Fix:
+  Update `.ballot-layout` at `css/styles.css:1240` to
+  `grid-template-columns: minmax(0, 1fr);` (and add `min-width: 0;` to
+  `.ballot-layout > *`), freeze as a new immutable version (e.g., `v1.1/`), and
+  resubmit for independent retest.
+
+4. VERIFICATION MATRIX (EXECUTED TESTS & STATIC ANALYSIS)
+---------------------------------------------------------
+4.1 Responsive Layouts & Assets (Executed Test)
+- Desktop 1440x900: Zero horizontal overflow across all 4 sections. Hero actions
+  render in 4 columns (`repeat(4, minmax(0, 1fr))` >= 768px).
+- Mobile 390x844 & 320x568: Hero actions render in 2x2 grid. Zero overflow on
+  `#flagship`, `#rulebook`, and `#locker-room`. FAIL on `#ballots` (DEF-001).
+- Assets: All 8 local endpoints returned HTTP 200; all `<img>` assets loaded
+  with `naturalWidth > 0` (`NWL-logo-primary.svg`, `helmet-reference.webp`,
+  `ORION-stadium.extracted-from-flagship.svg`).
+- Touch Targets: Interactive buttons, nav links, and ballot `.radio-option`
+  `<label>` containers measured >= 44px height (`radio-option` = 44px).
+- Contrast (Static Calculation on CSS Tokens): All 14 Digital Gridiron foreground/
+  background pairings passed WCAG 2.1 AA (and AAA >= 7.0:1). Minimum observed
+  ratio was 8.58:1 (`#AEBAC8` on `#171D27`); primary text `#F4F4F5` on `#09090B`
+  was 18.10:1; `#09090B` on `#00D8FF` CTA was 11.62:1.
+
+4.2 Keyboard Accessibility & Motion Controls (Executed Test)
+- Focus visibility: Zero clipped `:focus-visible` outlines detected across all
+  4 views (`clippedFocusCount: 0`).
+- Keyboard operation: Tab + Enter on `.nav-link[data-nav="rulebook"]` switched
+  to `#rulebook` and shifted focus cleanly to `#main-content` (`<main>`).
+- Landmarks & headings: 1 visible `<h1>` per active view; `aria-live="polite"`
+  regions (`#amendment-feedback`, `#ballot-feedback`, `#keeper-feedback`,
+  `#forum-feedback`) announce live state updates.
+- Motion controls: Pause Motion button toggles `.motion-paused`, sets
+  `aria-pressed="true"`, and updates label to "Resume Motion". Emulated
+  `prefers-reduced-motion: reduce` sets `scroll-behavior: auto`.
+
+4.3 Functional & Interactive Verification — All 4 Modules (Executed Test)
+- Module 1 (Flagship Homepage): PASS. Digital Gridiron palette, recovered logo/
+  helmet/stadium assets, 4 hero actions, Game Center filters ("All 6 Matchups"
+  = 6, "Close Games (< 10 pts)" = 4, "Spotlight Matchups" = 2), 12-row standings
+  table, 12 franchise cards, and Championship Vault preview verified.
+- Module 2 (Rules & Amendment Center): PASS. Prominent "Approved Constitution
+  Unavailable" notice; Authoritative Confirmed Project Context separated from
+  Example Topics Only; keyword search (`keeper` -> 2 cards; `zzzz-no-match-9999`
+  -> 0 cards with empty state); Clear Filters restores 7 cards; synthetic
+  amendment draft creation (`AMD-DEMO-02`) appends to tracker (7 -> 8) and
+  announces non-persisted/not-ratified status.
+- Module 3 (Ballot Center): PASS (functional). Prominent SIMULATED /
+  NON-PERSISTED banner and Demo Identity Selector (not authentication); 3 seeded
+  ballots (2 OPEN, 1 CLOSED); empty choice submission blocked with feedback;
+  valid vote cast as F01 recorded in named UTC ledger; duplicate vote by F01 on
+  same version blocked; closed ballot (`BAL-2026-00`) blocks voting via
+  `domain.js:castSimulatedVote`; F01 demo moderator opens sample ballot (3 -> 4);
+  switching to F02 gates/disables moderator ballot opening; Reset Simulation
+  restores baseline (4 -> 3); zero fabricated pass/fail thresholds.
+- Module 4 (Locker Room): PASS. Telegram primary-chat callout present; 12-team
+  franchise directory verified; Keeper Selector strictly enforces confirmed Max
+  2 Keepers rule (3rd toggle blocked, selection stays at 2/2 with explicit error
+  message); 4-category forum (`General`, `Trade Talk`, `Trash Talk`, `League
+  Business`) supports search, topic creation, reply, own-post edit, F01 pin/hide
+  moderation, and linked-ballot navigation (`#ballots`); 3-year Championship
+  Vault placeholder verified.
+
+4.4 Data Integrity & Documentation Verification (Static Analysis)
+- Zero fabricated ratified league rules; zero claimed live Sleeper, Telegram, or
+  database connections; zero real member PII or secrets.
+- `docs/SOURCE_MANIFEST.json`: Accurate hashes and provenance for all 11 core
+  source/code/asset/doc files (explicitly noting exclusion of self and LYRA's
+  SOP-001 report).
+- `docs/ARCHITECTURE_AND_ROADMAP.md`: Sleeper League ID `1389361263867334656`
+  documented strictly as a future read-only reference with zero live API calls
+  in v1.0; unapproved future stack candidates clearly labeled.
+- `docs/BACKLOG.md` & `docs/LYRA_NWL-001-GROK-DEV-001-L1_2026-12-24_v1.0.txt`:
+  Consistent with frozen v1.0 build and nonproduction boundaries.
+
+4.5 Security & Governance Hygiene (Executed Test + Static Analysis)
+- Console / Page Errors: 0 runtime console errors, 0 uncaught exceptions, 0 log
+  errors across all views and interactions.
+- Network Hygiene: 0 external runtime URLs, 0 external CDNs/fonts, 0 `@import`,
+  0 `fetch`/`XMLHttpRequest`/`WebSocket` calls.
+- Markup Hygiene: 0 inline `style=` attributes, 0 inline `on*=` event handlers.
+- XSS Safety (Executed Test): Injected `<img src=x onerror="window.__xss=N">`
+  into (a) Rulebook amendment draft title/wording/rationale, (b) Ballot Center
+  new sample ballot title/summary, (c) Locker Room forum topic title/body, and
+  (d) Locker Room forum reply. All payloads rendered as inert literal text via
+  `escapeHtml`; `window.__xss` remained `undefined` across all 4 tests.
+
+5. SIGN-OFF
+-----------
+Prepared by : PROBE - QA (Independent Quality Assurance Director, Team Grok)
+Disposition : CONDITIONAL (retest required on a new frozen build after DEF-001 fix)
+================================================================================

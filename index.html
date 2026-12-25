@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutsack Weiner League (NWL) — Digital Gridiron Nonproduction Sandbox</title>
+  <meta name="description" content="Nutsack Weiner League (NWL) nonproduction interactive prototype. Digital Gridiron creative identity with clearly labeled synthetic placeholder data.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="sandbox-banner" role="region" aria-label="Nonproduction sandbox notice">
+    <div class="container sandbox-banner-inner">
+      <p class="sandbox-banner-text">
+        <span class="badge badge-warn">NONPRODUCTION SANDBOX</span>
+        Local static prototype using <strong>SYNTHETIC PLACEHOLDER</strong> data. No live Sleeper API, authentication, shared database, real voting, or Telegram sync.
+      </p>
+      <div class="sandbox-controls">
+        <button type="button" id="motion-toggle" class="btn btn-ghost btn-sm" aria-pressed="false">
+          Pause Motion
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#flagship" class="brand-lockup" data-nav="flagship" aria-label="Nutsack Weiner League Flagship Home">
+        <img src="assets/NWL-logo-primary.svg" alt="NWL Primary Wordmark" class="brand-logo" width="128" height="42">
+        <span class="brand-meta">
+          <span class="brand-name">NUTSACK WEINER LEAGUE</span>
+          <span class="brand-tagline">THE LEAGUE. THE LEGACY.</span>
+        </span>
+      </a>
+
+      <button type="button" id="nav-toggle" class="btn btn-outline nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary module navigation">
+        <ul class="nav-list">
+          <li><a href="#flagship" class="nav-link" data-nav="flagship" aria-current="page">Flagship</a></li>
+          <li><a href="#rulebook" class="nav-link" data-nav="rulebook">Rulebook</a></li>
+          <li><a href="#ballots" class="nav-link" data-nav="ballots">Ballot Center</a></li>
+          <li><a href="#locker-room" class="nav-link" data-nav="locker-room">Locker Room</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="demo-actor-bar" role="region" aria-label="Demo identity selector">
+    <div class="container demo-actor-inner">
+      <div class="demo-actor-label-group">
+        <span class="badge badge-cyan">DEMO IDENTITY SELECTOR — NOT AUTHENTICATION</span>
+        <label for="global-actor-select" class="actor-select-label">Simulated Franchise Actor:</label>
+      </div>
+      <div class="demo-actor-controls">
+        <select id="global-actor-select" class="select-control" aria-describedby="actor-role-hint"></select>
+        <span id="actor-role-hint" class="actor-role-hint"></span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    <div id="global-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- =========================================================
+         MODULE 1: FLAGSHIP HOMEPAGE
+         ========================================================= -->
+    <section id="view-flagship" class="module-view" data-view="flagship" aria-labelledby="flagship-heading">
+      <div class="hero-stage">
+        <div class="hero-backdrop" aria-hidden="true">
+          <svg class="hero-media" viewBox="0 0 1440 550" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="nwl-sky" x2="0" y2="1">
+                <stop stop-color="#080e17"/>
+                <stop offset="1" stop-color="#233344"/>
+              </linearGradient>
+              <radialGradient id="nwl-glow">
+                <stop stop-color="#fff4cc" stop-opacity=".8"/>
+                <stop offset="1" stop-color="#efd59a" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="nwl-field" x2="0" y2="1">
+                <stop stop-color="#223a37"/>
+                <stop offset="1" stop-color="#0b1719"/>
+              </linearGradient>
+              <pattern id="nwl-seats" width="19" height="12" patternUnits="userSpaceOnUse">
+                <rect width="19" height="12" fill="#172331"/>
+                <rect x="1" y="1" width="13" height="3" fill="#354254"/>
+                <rect y="9" width="19" height="1" fill="#090f17"/>
+              </pattern>
+            </defs>
+            <rect width="1440" height="550" fill="url(#nwl-sky)"/>
+            <path d="M0 118Q720 305 1440 118V365Q720 436 0 365Z" fill="url(#nwl-seats)"/>
+            <path d="M0 205Q720 375 1440 205M0 258Q720 395 1440 258M0 315Q720 420 1440 315" stroke="#657183" stroke-opacity=".55" stroke-width="5" fill="none"/>
+            <path d="M0 355L470 321H970L1440 355V550H0Z" fill="url(#nwl-field)"/>
+            <path d="M720 340V550M600 340L340 550M840 340L1100 550M490 340L0 520M950 340L1440 520M0 465H1440M260 410H1180M440 372H1000" stroke="#c1d2cd" opacity=".28" stroke-width="2" fill="none"/>
+            <g fill="url(#nwl-glow)" class="stadium-lights">
+              <ellipse cx="170" cy="83" rx="250" ry="160"/>
+              <ellipse cx="1270" cy="83" rx="250" ry="160"/>
+            </g>
+            <g fill="#f8e9c5">
+              <rect x="60" y="72" width="220" height="8" rx="3"/>
+              <rect x="60" y="88" width="220" height="5" rx="2"/>
+              <rect x="1160" y="72" width="220" height="8" rx="3"/>
+              <rect x="1160" y="88" width="220" height="5" rx="2"/>
+            </g>
+            <g stroke="#78828c" opacity=".5" stroke-width="3">
+              <path d="M110 97V180M230 97V190M1210 97V190M1330 97V180"/>
+            </g>
+          </svg>
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="container hero-content">
+          <div class="hero-eyebrow-row">
+            <p class="hero-eyebrow">NUTSACK WEINER LEAGUE / THE ENTRANCE</p>
+            <span class="badge badge-gold">DIGITAL GRIDIRON · v1.0 SANDBOX</span>
+          </div>
+
+          <h1 id="flagship-heading" class="hero-headline">
+            ELITE COMPETITION.<br>DEGENERATE CULTURE.
+          </h1>
+
+          <p class="hero-subline">12 Franchises. One Crown.</p>
+          <p class="hero-tagline">THE LEAGUE. THE LEGACY.</p>
+
+          <div class="hero-actions" role="group" aria-label="Primary league shortcuts">
+            <a href="#game-center" class="btn btn-primary hero-action-btn" data-jump="game-center">Game Center</a>
+            <a href="#standings" class="btn btn-secondary hero-action-btn" data-jump="standings">Standings</a>
+            <a href="#rulebook" class="btn btn-secondary hero-action-btn" data-nav="rulebook">Rulebook</a>
+            <a href="#locker-room" class="btn btn-secondary hero-action-btn" data-nav="locker-room">Community Forum</a>
+          </div>
+
+          <p class="hero-motto" aria-label="League motto">All Balls. No Mercy.</p>
+        </div>
+      </div>
+
+      <!-- Confirmed League Facts Strip -->
+      <section class="section-block" aria-labelledby="confirmed-facts-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">AUTHORITATIVE PROJECT CONTEXT</p>
+              <h2 id="confirmed-facts-heading" class="section-title">Confirmed League Baseline</h2>
+            </div>
+            <span class="badge badge-confirmed">CONFIRMED FACTS ONLY</span>
+          </div>
+          <p class="section-intro">
+            Facts below reflect recovered project context only. Official constitution text, historical champions, scoring formulas, and real member identities are not in the company record and are never invented here.
+          </p>
+          <div id="confirmed-facts-grid" class="facts-grid"></div>
+        </div>
+      </section>
+
+      <!-- Game Center (Synthetic) -->
+      <section id="game-center" class="section-block section-alt" aria-labelledby="game-center-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">SIMULATED MATCHUP BOARD</p>
+              <h2 id="game-center-heading" class="section-title">Game Center</h2>
+            </div>
+            <span class="badge badge-synthetic">SYNTHETIC PLACEHOLDER</span>
+          </div>
+          <p class="section-intro">
+            Illustrative Week 12 matchup cards using fictional CR-004 franchise names and synthetic scores. Sleeper remains the statistical system of record; no live Sleeper API call is active in this nonproduction build.
+          </p>
+          <div class="filter-bar" role="group" aria-label="Game Center view filters">
+            <button type="button" class="pill-btn is-active" data-gc-filter="all" aria-pressed="true">All 6 Matchups</button>
+            <button type="button" class="pill-btn" data-gc-filter="close" aria-pressed="false">Close Games (&lt; 10 pts)</button>
+            <button type="button" class="pill-btn" data-gc-filter="featured" aria-pressed="false">Spotlight Matchups</button>
+          </div>
+          <div id="game-center-grid" class="matchups-grid"></div>
+        </div>
+      </section>
+
+      <!-- Standings Snapshot (Synthetic) -->
+      <section id="standings" class="section-block" aria-labelledby="standings-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">FICTIONAL LEAGUE TABLE</p>
+              <h2 id="standings-heading" class="section-title">Standings &amp; Power Snapshot</h2>
+            </div>
+            <span class="badge badge-synthetic">SYNTHETIC PLACEHOLDER · NOT OFFICIAL RANKS</span>
+          </div>
+          <p class="section-intro">
+            Display-only synthetic standings for all 12 fictional demo franchises. Official tie-breakers, playoff seeding, and scoring rules require verified Sleeper configuration and ratified league bylaws.
+          </p>
+          <div class="table-wrap" role="region" aria-label="Synthetic standings table" tabindex="0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Slot</th>
+                  <th scope="col">Franchise (Demo)</th>
+                  <th scope="col">Record</th>
+                  <th scope="col">Points For</th>
+                  <th scope="col">Streak</th>
+                  <th scope="col">Keeper Slots</th>
+                </tr>
+              </thead>
+              <tbody id="standings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 Franchises Directory Preview -->
+      <section id="franchises" class="section-block section-alt" aria-labelledby="franchises-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">CR-004 FICTIONAL FRANCHISE LINEUP</p>
+              <h2 id="franchises-heading" class="section-title">12 Franchises</h2>
+            </div>
+            <span class="badge badge-synthetic">FICTIONAL DEMO NAMES · RIGHTS PENDING</span>
+          </div>
+          <p class="section-intro">
+            CEO-supplied helmet reference rendered with 12 approximate CSS color tint variations (not 12 official team logos; asset rights pending). Each franchise is identified by text name and initials independent of color.
+          </p>
+          <div id="flagship-franchises-grid" class="franchise-grid"></div>
+        </div>
+      </section>
+
+      <!-- History Vault Preview & Member Module Links -->
+      <section id="history-preview" class="section-block" aria-labelledby="history-preview-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">THREE YEARS OF HISTORY · OFFICIAL RECORDS UNRECOVERED</p>
+              <h2 id="history-preview-heading" class="section-title">Championship Vault</h2>
+            </div>
+            <span class="badge badge-synthetic">SYNTHETIC PLACEHOLDER</span>
+          </div>
+          <p class="section-intro">
+            Confirmed project context states three years of league history exist, but official champions and final scores have not been recovered. The archive slots below show both the unrecovered official record status and the clearly labeled synthetic placeholder seasons from prior prototypes.
+          </p>
+          <div id="flagship-history-grid" class="history-grid"></div>
+
+          <div class="module-launch-grid" aria-label="Member concept modules">
+            <article class="launch-card">
+              <p class="section-kicker">MODULE 02</p>
+              <h3>Rulebook &amp; Amendment Center</h3>
+              <p>Review confirmed league facts separately from CR-004 example topics (EX-01–EX-06) and draft synthetic local amendments.</p>
+              <a href="#rulebook" class="btn btn-primary" data-nav="rulebook">Open Rulebook</a>
+            </article>
+            <article class="launch-card">
+              <p class="section-kicker">MODULE 03</p>
+              <h3>Ballot Center</h3>
+              <p>Test simulated non-persisted voting with duplicate-vote blocking, closed-ballot validation, and a named fictional ledger.</p>
+              <a href="#ballots" class="btn btn-primary" data-nav="ballots">Open Ballot Center</a>
+            </article>
+            <article class="launch-card">
+              <p class="section-kicker">MODULE 04</p>
+              <h3>Locker Room</h3>
+              <p>Manage the interactive max-2-keeper selector, browse synthetic discussion threads, and check the Telegram community callout.</p>
+              <a href="#locker-room" class="btn btn-primary" data-nav="locker-room">Open Locker Room</a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         MODULE 2: RULES & AMENDMENT CENTER
+         ========================================================= -->
+    <section id="view-rulebook" class="module-view" data-view="rulebook" aria-labelledby="rulebook-heading" hidden>
+      <div class="container module-container">
+        <header class="module-hero">
+          <div class="module-hero-top">
+            <div>
+              <p class="section-kicker">MODULE 02 · GOVERNANCE &amp; BYLAWS</p>
+              <h1 id="rulebook-heading" class="module-title">Rules &amp; Amendment Center</h1>
+            </div>
+            <span class="badge badge-warn">APPROVED CONSTITUTION UNAVAILABLE</span>
+          </div>
+          <p class="section-intro">
+            No ratified NWL constitution, bylaws, or official rulebook file exists in the company Drive folder. This module strictly separates <strong>Confirmed Project Context</strong> from <strong>SYNTHETIC PLACEHOLDER</strong> example topics and local amendment drafts.
+          </p>
+        </header>
+
+        <div class="notice-card notice-warn" role="status">
+          <strong>Status: Approved Constitution Unavailable.</strong>
+          Only two rules-adjacent project facts are confirmed: <em>Keeper/redraft format</em> and <em>Maximum two keepers</em>. All example topics (EX-01 through EX-06), eligibility windows, draft order mechanics, trade review thresholds, and scoring settings shown below are <strong>example topics only · not ratified rules</strong>.
+        </div>
+
+        <!-- Authoritative Confirmed Context -->
+        <section class="panel-section" aria-labelledby="rb-confirmed-heading">
+          <div class="section-header">
+            <h2 id="rb-confirmed-heading" class="section-title">Authoritative Confirmed Project Context</h2>
+            <span class="badge badge-confirmed">CONFIRMED · NOT RATIFIED BYLAWS</span>
+          </div>
+          <div id="rb-confirmed-list" class="confirmed-list"></div>
+        </section>
+
+        <!-- Searchable & Filterable Tracker -->
+        <section class="panel-section" aria-labelledby="rb-tracker-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="rb-tracker-heading" class="section-title">Example Topics &amp; Synthetic Amendment Tracker</h2>
+              <p class="muted-note">Example topics only · not ratified rules · SYNTHETIC PLACEHOLDER</p>
+            </div>
+            <span class="badge badge-synthetic">SYNTHETIC PLACEHOLDER</span>
+          </div>
+
+          <div class="controls-card">
+            <div class="search-field-wrap">
+              <label for="rules-search" class="field-label">Search example topics &amp; drafts</label>
+              <input type="search" id="rules-search" class="text-input" placeholder="Search by code (EX-01), keyword (keeper, trade, draft, Telegram)...">
+            </div>
+
+            <div class="filter-row">
+              <div class="filter-group" role="group" aria-label="Filter by category">
+                <span class="filter-group-label">Category:</span>
+                <button type="button" class="pill-btn is-active" data-rule-cat="ALL" aria-pressed="true">All</button>
+                <button type="button" class="pill-btn" data-rule-cat="Keepers" aria-pressed="false">Keepers</button>
+                <button type="button" class="pill-btn" data-rule-cat="Draft" aria-pressed="false">Draft</button>
+                <button type="button" class="pill-btn" data-rule-cat="Trades" aria-pressed="false">Trades</button>
+                <button type="button" class="pill-btn" data-rule-cat="Scoring" aria-pressed="false">Scoring</button>
+                <button type="button" class="pill-btn" data-rule-cat="Governance" aria-pressed="false">Governance</button>
+                <button type="button" class="pill-btn" data-rule-cat="Community" aria-pressed="false">Community</button>
+              </div>
+
+              <div class="filter-group" role="group" aria-label="Filter by record type">
+                <span class="filter-group-label">Type:</span>
+                <button type="button" class="pill-btn is-active" data-rule-status="ALL" aria-pressed="true">All Records</button>
+                <button type="button" class="pill-btn" data-rule-status="EXAMPLE_TOPIC" aria-pressed="false">CR-004 Topics</button>
+                <button type="button" class="pill-btn" data-rule-status="SYNTHETIC_DRAFT" aria-pressed="false">Draft Amendments</button>
+              </div>
+
+              <button type="button" id="rules-clear-filters" class="btn btn-ghost">Clear Filters</button>
+            </div>
+          </div>
+
+          <p id="rules-results-count" class="results-count" aria-live="polite"></p>
+          <div id="rules-list" class="rules-grid"></div>
+        </section>
+
+        <!-- Amendment Draft Workflow -->
+        <section class="panel-section" aria-labelledby="amendment-form-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="amendment-form-heading" class="section-title">Create Synthetic Amendment Draft</h2>
+              <p class="muted-note">Local in-memory workflow only. Drafts are fictional and do not ratify or alter official league rules.</p>
+            </div>
+            <span class="badge badge-synthetic">LOCAL DEMO ONLY</span>
+          </div>
+
+          <form id="amendment-draft-form" class="card-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="amend-title" class="field-label">Amendment Title <span aria-hidden="true">*</span></label>
+                <input type="text" id="amend-title" name="title" class="text-input" required minlength="4" maxlength="100" placeholder="e.g., Keeper Declaration Cutoff Example" aria-describedby="amend-title-err">
+                <span id="amend-title-err" class="field-error">Enter a title (at least 4 characters).</span>
+              </div>
+
+              <div class="field">
+                <label for="amend-ref" class="field-label">Constitution Reference <span aria-hidden="true">*</span></label>
+                <select id="amend-ref" name="constitutionRef" class="select-control" required>
+                  <option value="EX-01">EX-01 — Keeper declarations (example topic)</option>
+                  <option value="EX-02">EX-02 — Draft administration (example topic)</option>
+                  <option value="EX-03">EX-03 — Trade review (example topic)</option>
+                  <option value="EX-04">EX-04 — Scoring and rosters (example topic)</option>
+                  <option value="EX-05">EX-05 — Amendments and voting (example topic)</option>
+                  <option value="NEW">New article / not yet identified</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="amend-wording" class="field-label">Proposed Wording (Synthetic Placeholder) <span aria-hidden="true">*</span></label>
+              <textarea id="amend-wording" name="proposedWording" class="textarea-control" rows="3" required minlength="10" placeholder="Describe the fictional example wording for UX demonstration..." aria-describedby="amend-wording-err"></textarea>
+              <span id="amend-wording-err" class="field-error">Provide proposed wording (at least 10 characters).</span>
+            </div>
+
+            <div class="field">
+              <label for="amend-rationale" class="field-label">Rationale <span aria-hidden="true">*</span></label>
+              <textarea id="amend-rationale" name="rationale" class="textarea-control" rows="2" required minlength="8" placeholder="Explain why this example amendment is being drafted..." aria-describedby="amend-rationale-err"></textarea>
+              <span id="amend-rationale-err" class="field-error">Provide a rationale (at least 8 characters).</span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Local Draft</button>
+              <span class="muted-note">Attributed to current Demo Actor (non-persisted).</span>
+            </div>
+            <div id="amendment-feedback" class="live-feedback" aria-live="polite"></div>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODULE 3: BALLOT CENTER
+         ========================================================= -->
+    <section id="view-ballots" class="module-view" data-view="ballots" aria-labelledby="ballots-heading" hidden>
+      <div class="container module-container">
+        <header class="module-hero">
+          <div class="module-hero-top">
+            <div>
+              <p class="section-kicker">MODULE 03 · SIMULATED GOVERNANCE WORKFLOW</p>
+              <h1 id="ballots-heading" class="module-title">Ballot Center</h1>
+            </div>
+            <span class="badge badge-warn">SIMULATED / NON-PERSISTED (IN-MEMORY ONLY)</span>
+          </div>
+          <p class="section-intro">
+            Interactive UX demonstration of league proposal voting. No ratified voting rules, quorum, or passing thresholds exist yet. This demo records one fictional vote per demo franchise per proposal version in browser memory only and does <strong>not</strong> compute a binding pass/fail outcome.
+          </p>
+        </header>
+
+        <div class="notice-card notice-warn" role="status">
+          <strong>Policy Unresolved (SYNTHETIC PLACEHOLDER):</strong>
+          Eligibility, co-owner vote unit, quorum, passing threshold, abstention effect, tie-breaking, and adoption effective dates are not ratified. No real votes are collected or persisted.
+        </div>
+
+        <div class="ballot-toolbar">
+          <div class="ballot-toolbar-info">
+            <span class="badge badge-cyan">ACTIVE DEMO VOTER</span>
+            <span id="ballot-active-actor" class="strong-text"></span>
+          </div>
+          <div class="ballot-toolbar-actions">
+            <button type="button" id="ballot-reset-btn" class="btn btn-outline">Reset Simulation</button>
+          </div>
+        </div>
+
+        <div id="ballot-feedback" class="live-feedback" aria-live="polite"></div>
+
+        <div class="ballot-layout">
+          <aside class="ballot-sidebar" aria-label="Sample ballots list">
+            <h2 class="subsection-title">Sample Ballots</h2>
+            <div id="ballot-selector-list" class="ballot-list"></div>
+
+            <!-- Demo Moderator F01 Open Ballot Panel -->
+            <div class="mod-panel" id="mod-open-ballot-panel">
+              <div class="mod-panel-header">
+                <h3 class="mod-panel-title">Demo Moderator: Open Sample Ballot</h3>
+                <span class="badge badge-synthetic">F01 DEMO ONLY</span>
+              </div>
+              <p id="mod-ballot-hint" class="muted-note"></p>
+              <form id="open-ballot-form" class="compact-form" novalidate>
+                <div class="field">
+                  <label for="new-ballot-title" class="field-label">Sample Ballot Title</label>
+                  <input type="text" id="new-ballot-title" class="text-input" required minlength="5" placeholder="e.g., Synthetic Draft Date Poll">
+                </div>
+                <div class="field">
+                  <label for="new-ballot-summary" class="field-label">Synthetic Proposal Summary</label>
+                  <textarea id="new-ballot-summary" class="textarea-control" rows="2" required minlength="10" placeholder="Fictional proposal text frozen at open..."></textarea>
+                </div>
+                <button type="submit" id="open-ballot-submit" class="btn btn-secondary">Open Sample Ballot</button>
+              </form>
+            </div>
+          </aside>
+
+          <div class="ballot-detail-col">
+            <div id="ballot-detail-container" class="ballot-detail-card"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODULE 4: LOCKER ROOM
+         ========================================================= -->
+    <section id="view-locker-room" class="module-view" data-view="locker-room" aria-labelledby="locker-heading" hidden>
+      <div class="container module-container">
+        <header class="module-hero">
+          <div class="module-hero-top">
+            <div>
+              <p class="section-kicker">MODULE 04 · FRANCHISES, KEEPERS &amp; COMMUNITY</p>
+              <h1 id="locker-heading" class="module-title">Locker Room</h1>
+            </div>
+            <span class="badge badge-synthetic">SYNTHETIC PLACEHOLDER · NO LIVE SYNC</span>
+          </div>
+          <p class="section-intro">
+            Explore the 12 fictional CR-004 franchises, test the interactive <strong>Maximum 2 Keepers</strong> selector (enforcing the confirmed 2-keeper cap), browse lightweight searchable discussion topics, and inspect the synthetic history vault.
+          </p>
+        </header>
+
+        <!-- Telegram Community Callout -->
+        <section class="telegram-callout" aria-labelledby="telegram-callout-heading">
+          <div class="telegram-callout-body">
+            <span class="badge badge-confirmed">CONFIRMED PRIMARY CHAT · TELEGRAM</span>
+            <h2 id="telegram-callout-heading" class="subsection-title">Telegram Remains Primary League Chat</h2>
+            <p>
+              Confirmed project context designates <strong>Telegram</strong> as the primary NWL communication channel (Tapatalk deferred). The Locker Room forum below is a lightweight searchable discussion concept only — it has no private messages, push notifications, media uploads, reactions, or live Telegram bot/invite bridge in this nonproduction sandbox.
+            </p>
+          </div>
+        </section>
+
+        <!-- Interactive Keeper Selector & 12-Franchise Directory -->
+        <section class="panel-section" aria-labelledby="keeper-selector-heading">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">INTERACTIVE KEEPER WORKFLOW · CONFIRMED MAX-2 CAP</p>
+              <h2 id="keeper-selector-heading" class="section-title">12-Franchise Directory &amp; Keeper Selector</h2>
+            </div>
+            <span class="badge badge-confirmed">MAX 2 KEEPERS ENFORCED</span>
+          </div>
+          <p class="section-intro">
+            Select any fictional franchise below to inspect its synthetic roster and toggle keepers. Attempting to select a 3rd keeper is blocked in real time per the confirmed <strong>Maximum 2 Keepers</strong> rule. Keeper eligibility rules, round costs, and declaration deadlines are <strong>SYNTHETIC PLACEHOLDER</strong>.
+          </p>
+
+          <div class="keeper-layout">
+            <div class="keeper-franchise-col">
+              <h3 class="subsection-title">Select Franchise (Demo Names)</h3>
+              <div id="locker-franchise-list" class="locker-franchise-list" role="listbox" aria-label="12 Fictional Franchises"></div>
+            </div>
+
+            <div class="keeper-roster-col">
+              <div id="keeper-panel" class="keeper-panel"></div>
+              <div id="keeper-feedback" class="live-feedback" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Searchable Discussion Forum -->
+        <section class="panel-section" aria-labelledby="forum-heading">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">LIGHTWEIGHT SEARCHABLE DISCUSSION CONCEPT</p>
+              <h2 id="forum-heading" class="section-title">Locker Room Forum</h2>
+            </div>
+            <span class="badge badge-synthetic">SYNTHETIC THREADS · NON-BINDING</span>
+          </div>
+          <p class="section-intro">
+            Categories: General, Trade Talk, Trash Talk, League Business. Forum threads do not ratify amendments. Demo moderator (<code>F01 Bench Bandits</code>) may pin, hide, or restore threads locally; any actor can edit their own synthetic posts.
+          </p>
+
+          <div class="controls-card">
+            <div class="search-field-wrap">
+              <label for="forum-search" class="field-label">Search forum topics &amp; replies</label>
+              <input type="search" id="forum-search" class="text-input" placeholder="Search threads, trades, keepers, banter...">
+            </div>
+            <div class="filter-row">
+              <div class="filter-group" role="group" aria-label="Filter forum by category">
+                <span class="filter-group-label">Category:</span>
+                <button type="button" class="pill-btn is-active" data-forum-cat="ALL" aria-pressed="true">All</button>
+                <button type="button" class="pill-btn" data-forum-cat="General" aria-pressed="false">General</button>
+                <button type="button" class="pill-btn" data-forum-cat="Trade Talk" aria-pressed="false">Trade Talk</button>
+                <button type="button" class="pill-btn" data-forum-cat="Trash Talk" aria-pressed="false">Trash Talk</button>
+                <button type="button" class="pill-btn" data-forum-cat="League Business" aria-pressed="false">League Business</button>
+              </div>
+              <button type="button" id="forum-clear-filters" class="btn btn-ghost">Clear Filters</button>
+            </div>
+          </div>
+
+          <div id="forum-feedback" class="live-feedback" aria-live="polite"></div>
+          <div id="forum-topics-list" class="forum-list"></div>
+
+          <!-- New Topic Form -->
+          <form id="new-topic-form" class="card-form" novalidate>
+            <h3 class="subsection-title">Start a Synthetic Topic</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="topic-title" class="field-label">Topic Title <span aria-hidden="true">*</span></label>
+                <input type="text" id="topic-title" class="text-input" required minlength="4" maxlength="100" placeholder="Enter synthetic discussion title...">
+              </div>
+              <div class="field">
+                <label for="topic-category" class="field-label">Category</label>
+                <select id="topic-category" class="select-control">
+                  <option value="General">General</option>
+                  <option value="Trade Talk">Trade Talk</option>
+                  <option value="Trash Talk">Trash Talk</option>
+                  <option value="League Business">League Business</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="topic-ballot-link" class="field-label">Optional Link to Sample Ballot</label>
+              <select id="topic-ballot-link" class="select-control"></select>
+            </div>
+            <div class="field">
+              <label for="topic-body" class="field-label">Message Body <span aria-hidden="true">*</span></label>
+              <textarea id="topic-body" class="textarea-control" rows="3" required minlength="8" placeholder="Write a synthetic post (non-persisted, no real member PII)..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Post Synthetic Topic</button>
+              <span class="muted-note">Posted as active Demo Actor.</span>
+            </div>
+          </form>
+        </section>
+
+        <!-- League History & Champions View -->
+        <section class="panel-section" aria-labelledby="locker-history-heading">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">THREE YEARS CONFIRMED · OFFICIAL ARCHIVE PENDING</p>
+              <h2 id="locker-history-heading" class="section-title">League History &amp; Champions Vault</h2>
+            </div>
+            <span class="badge badge-synthetic">SYNTHETIC PLACEHOLDER — OFFICIAL HISTORY UNRECOVERED</span>
+          </div>
+          <p class="section-intro">
+            Confirmed context verifies that three years of NWL history exist, but official champions, runners-up, and final scores have not been recovered from league records. The entries below display synthetic placeholder seasons only.
+          </p>
+          <div id="locker-history-grid" class="history-grid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/NWL-logo-primary.svg" alt="NWL Logo" width="96" height="32">
+        <div>
+          <p class="footer-title">Nutsack Weiner League (NWL) — Nonproduction v1.0 Sandbox</p>
+          <p class="footer-note">
+            Digital Gridiron identity. All scores, standings, rules examples, ballots, rosters, and history entries are <strong>SYNTHETIC PLACEHOLDER</strong> data unless explicitly marked Confirmed Project Context. Asset rights pending; not trademark-cleared.
+          </p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p class="footer-motto">All Balls. No Mercy.</p>
+        <p class="footer-note">Sleeper League Ref: <code>1389361263867334656</code> (No live API calls)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
