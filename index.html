@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nutsack Weiner League (NWL) Network — Immersive pro-league sports entertainment experience powered by verified 2023-2026 Sleeper data.">
+  <title>NWL NETWORK — Nutsack Weiner League | All Balls. No Mercy.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070709'/%3E%3Cpath d='M32 6L54 16V33C54 46 44 55 32 59C20 55 10 46 10 33V16L32 6Z' fill='%23111216' stroke='%23D4A853' stroke-width='3'/%3E%3Cpath d='M21 20L27 14L32 20L37 14L43 20L40 27H24L21 20Z' fill='%23D4A853'/%3E%3Cpath d='M22 36H42M26 32V40M32 32V40M38 32V40' stroke='%23E12D39' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="network-header" id="top">
+    <div class="header-inner">
+      <a class="brand-lockup" href="#hero" aria-label="NWL Network Home">
+        <img class="brand-crest" src="./media/network-crest.png" alt="NWL Network sculpted gold and obsidian shield emblem" width="44" height="44">
+        <span class="brand-text">
+          <span class="brand-kicker">NWL NETWORK</span>
+          <span class="brand-sub">EST. 2023 · 12 FRANCHISES</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary network navigation">
+        <a class="nav-link" href="#postseason">Postseason</a>
+        <a class="nav-link" href="#franchises">Franchises</a>
+        <a class="nav-link" href="#vault">Vault</a>
+        <a class="nav-link" href="#operations">League Ops</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="btn-motion" id="motion-toggle" aria-pressed="false" aria-label="Pause background video and motion effects">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span id="motion-toggle-label">Pause Motion</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: FULL-BLEED CINEMATIC HERO -->
+    <section class="hero-stage" id="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <video
+          class="hero-video"
+          id="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="./media/hero-poster.png"
+        >
+          <source src="./media/hero-loop.mp4" type="video/mp4">
+        </video>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="hero-content container">
+        <div class="broadcast-pill-row">
+          <span class="pill pill-live">
+            <span class="live-beacon" aria-hidden="true"></span>
+            2026 POSTSEASON · FOUR REMAIN
+          </span>
+          <span class="pill pill-verified">VERIFIED SLEEPER DATA · AS OF 2026-12-25 07:04 UTC</span>
+        </div>
+
+        <div class="hero-emblem-row">
+          <img class="hero-crest" src="./media/network-crest.png" alt="Nutsack Weiner League Network Crest" width="96" height="96">
+          <div>
+            <p class="hero-eyebrow">NUTSACK WEINER LEAGUE · DIGITAL ENTERTAINMENT NETWORK</p>
+            <h1 class="hero-title" id="hero-title">ALL BALLS.<br>NO MERCY.</h1>
+          </div>
+        </div>
+
+        <p class="hero-lead">
+          Twelve pro-grade franchises. Four seasons of verified Sleeper bloodlines. One unclaimed 2026 throne. Step out of the tunnel into the official home of NWL primetime drama, franchise dossiers, and league operations.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#postseason">Enter 2026 Postseason</a>
+          <a class="btn btn-ghost" href="#franchises">Explore 12 Franchises</a>
+          <a class="btn btn-ghost" href="#operations">League Ops Hub</a>
+        </div>
+
+        <dl class="hero-telemetry" aria-label="League snapshot highlights">
+          <div class="telemetry-card">
+            <dt>Verified Seasons</dt>
+            <dd>2023 – 2026</dd>
+          </div>
+          <div class="telemetry-card">
+            <dt>2026 Crown Status</dt>
+            <dd class="text-gold">UNCLAIMED (WK 16)</dd>
+          </div>
+          <div class="telemetry-card">
+            <dt>All-Time Single-Week High</dt>
+            <dd>192.62 <span class="dd-sub">Stefan · '23 W5</span></dd>
+          </div>
+          <div class="telemetry-card">
+            <dt>Closest Finish Ever</dt>
+            <dd>0.06 PTS <span class="dd-sub">Holy Rollers · '26 W3</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 2026 POSTSEASON & RIVALRY CINEMA -->
+    <section class="cinema-section section-postseason" id="postseason" aria-labelledby="postseason-heading">
+      <div class="section-backdrop" aria-hidden="true">
+        <img class="backdrop-img" src="./media/rivalry-cinema.png" alt="" loading="lazy" width="1280" height="720">
+        <div class="backdrop-scrim"></div>
+      </div>
+
+      <div class="container section-inner">
+        <div class="section-header reveal">
+          <div class="badge-row">
+            <span class="badge badge-verified">VERIFIED SLEEPER DATA</span>
+            <span class="badge badge-editorial">EDITORIAL ENTERTAINMENT</span>
+          </div>
+          <h2 class="section-title" id="postseason-heading">2026 Postseason &amp; Rivalry Cinema</h2>
+          <p class="section-subtitle">
+            Week 15 quarterfinals are in the books. Week 16 semifinals are underway with partial scores excluded — no 2026 champion has been crowned.
+          </p>
+        </div>
+
+        <div class="playoff-stage-grid reveal" id="playoff-stage">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="film-room reveal" aria-labelledby="film-room-heading">
+          <div class="film-room-head">
+            <div>
+              <p class="kicker">NWL FILMS · ARCHIVE SPOTLIGHT</p>
+              <h3 class="sub-heading" id="film-room-heading">Primetime Story Reels</h3>
+            </div>
+            <p class="film-room-hint">Select a reel to inspect verified Sleeper records and broadcast context.</p>
+          </div>
+
+          <div class="reel-selector" role="tablist" aria-label="NWL Story Reels" id="reel-tabs">
+            <!-- Populated by app.js -->
+          </div>
+
+          <article class="reel-viewer" id="reel-viewer" role="tabpanel" aria-live="polite">
+            <!-- Populated by app.js -->
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 12 PRO FRANCHISES GALLERY & INTERACTIVE CLUB DOSSIERS -->
+    <section class="section-franchises" id="franchises" aria-labelledby="franchises-heading">
+      <div class="container section-inner">
+        <div class="section-header reveal">
+          <div class="badge-row">
+            <span class="badge badge-verified">VERIFIED SLEEPER DATA · 2026 ROSTERS</span>
+            <span class="badge badge-simulated">MAX-2 KEEPER LOCK-IN · SIMULATED</span>
+          </div>
+          <h2 class="section-title" id="franchises-heading">The 12 Pro Franchises</h2>
+          <p class="section-subtitle">
+            Every club in the Nutsack Weiner League ranked by 2026 regular-season finish. Select any franchise card to open its full 4-season pedigree, verified 2026 roster, and interactive Max-2 Keeper Lock-In desk.
+          </p>
+        </div>
+
+        <div class="franchise-grid reveal" id="franchise-grid" role="list" aria-label="12 NWL Franchises">
+          <!-- Populated by app.js -->
+        </div>
+
+        <section class="dossier-panel reveal" id="franchise-dossier" aria-labelledby="dossier-club-name" aria-live="polite">
+          <!-- Populated by app.js -->
+        </section>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CHAMPIONSHIP VAULT -->
+    <section class="cinema-section section-vault" id="vault" aria-labelledby="vault-heading">
+      <div class="section-backdrop" aria-hidden="true">
+        <img class="backdrop-img" src="./media/trophy-vault.png" alt="" loading="lazy" width="1280" height="720">
+        <div class="backdrop-scrim backdrop-scrim-vault"></div>
+      </div>
+
+      <div class="container section-inner">
+        <div class="section-header reveal">
+          <div class="badge-row">
+            <span class="badge badge-verified">VERIFIED SLEEPER CHAMPIONS (2023–2025)</span>
+            <span class="badge badge-live-outline">2026 THRONE OPEN</span>
+          </div>
+          <h2 class="section-title" id="vault-heading">The Championship Vault</h2>
+          <p class="section-subtitle">
+            Three completed seasons. Three distinct champions. One illuminated 2026 pedestal awaiting Week 17.
+          </p>
+        </div>
+
+        <div class="vault-grid reveal" id="vault-champions">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="toilet-bowl-panel reveal" aria-labelledby="toilet-bowl-heading">
+          <div class="toilet-head">
+            <p class="kicker">CONSOLATION ARCHIVE · VERIFIED SLEEPER LOSERS BRACKET</p>
+            <h3 class="sub-heading" id="toilet-bowl-heading">Toilet Bowl Lore (2023 – 2025)</h3>
+          </div>
+          <div class="toilet-grid" id="vault-toilet">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTEGRATED LEAGUE OPERATIONS HUB -->
+    <section class="section-operations" id="operations" aria-labelledby="operations-heading">
+      <div class="container section-inner">
+        <div class="section-header reveal">
+          <div class="badge-row">
+            <span class="badge badge-verified">4-SEASON STANDINGS</span>
+            <span class="badge badge-simulated">RULEBOOK · BALLOTS · LOCKER ROOM</span>
+          </div>
+          <h2 class="section-title" id="operations-heading">League Operations Hub</h2>
+          <p class="section-subtitle">
+            Full league utility organized cleanly behind network destinations — never cluttering the broadcast stage.
+          </p>
+        </div>
+
+        <div class="ops-tablist" role="tablist" aria-label="League Operations Destinations" id="ops-tablist">
+          <button type="button" class="ops-tab" role="tab" id="tab-standings" aria-controls="panel-standings" aria-selected="true" data-ops-tab="standings">
+            Game Center &amp; Standings
+          </button>
+          <button type="button" class="ops-tab" role="tab" id="tab-rules" aria-controls="panel-rules" aria-selected="false" data-ops-tab="rules">
+            Rulebook &amp; Amendments
+          </button>
+          <button type="button" class="ops-tab" role="tab" id="tab-ballots" aria-controls="panel-ballots" aria-selected="false" data-ops-tab="ballots">
+            Simulated Ballot Center
+          </button>
+          <button type="button" class="ops-tab" role="tab" id="tab-locker" aria-controls="panel-locker" aria-selected="false" data-ops-tab="locker">
+            Locker Room &amp; Admin
+          </button>
+        </div>
+
+        <!-- TAB PANEL 1: GAME CENTER & 4-SEASON STANDINGS -->
+        <div class="ops-panel" role="tabpanel" id="panel-standings" aria-labelledby="tab-standings">
+          <div class="ops-panel-header">
+            <div>
+              <span class="badge badge-verified">VERIFIED SLEEPER DATA</span>
+              <h3 class="sub-heading">4-Season League Standings</h3>
+            </div>
+            <div class="season-switcher" role="group" aria-label="Select season" id="season-switcher">
+              <button type="button" class="season-btn is-active" data-season="2026" aria-pressed="true">2026</button>
+              <button type="button" class="season-btn" data-season="2025" aria-pressed="false">2025</button>
+              <button type="button" class="season-btn" data-season="2024" aria-pressed="false">2024</button>
+              <button type="button" class="season-btn" data-season="2023" aria-pressed="false">2023</button>
+            </div>
+          </div>
+
+          <p class="data-caveat" id="season-note" aria-live="polite"></p>
+
+          <div class="table-wrap" tabindex="0" aria-label="Scrollable season standings table">
+            <table class="standings-table">
+              <thead>
+                <tr>
+                  <th scope="col">Rk</th>
+                  <th scope="col">Franchise</th>
+                  <th scope="col">W–L–T</th>
+                  <th scope="col">PF</th>
+                  <th scope="col">PA</th>
+                  <th scope="col">Postseason</th>
+                </tr>
+              </thead>
+              <tbody id="standings-tbody">
+                <!-- Populated by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 2: RULEBOOK & AMENDMENT CENTER -->
+        <div class="ops-panel" role="tabpanel" id="panel-rules" aria-labelledby="tab-rules" hidden>
+          <div class="notice-banner notice-warn" role="note">
+            <strong>Approved Constitution Unavailable:</strong>
+            <span id="constitution-notice"></span>
+          </div>
+
+          <div class="rules-toolbar">
+            <div class="field-group">
+              <label class="field-label" for="rule-search">Search Rules &amp; Examples</label>
+              <input type="search" id="rule-search" class="text-input" placeholder="Search keepers, Half-PPR, Telegram, quorum...">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="rule-category">Category</label>
+              <select id="rule-category" class="select-input">
+                <option value="ALL">All Categories</option>
+                <option value="Keepers">Keepers</option>
+                <option value="League Format">League Format</option>
+                <option value="Communications">Communications</option>
+                <option value="Governance">Governance</option>
+                <option value="Postseason">Postseason</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-ghost" id="rule-clear">Clear Filters</button>
+          </div>
+
+          <p class="results-count" id="rules-count" aria-live="polite"></p>
+          <div class="rules-grid" id="rules-list">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- TAB PANEL 3: SIMULATED BALLOT CENTER -->
+        <div class="ops-panel" role="tabpanel" id="panel-ballots" aria-labelledby="tab-ballots" hidden>
+          <div class="notice-banner notice-sim" role="note">
+            <strong>SIMULATED / NON-PERSISTED:</strong>
+            <span id="ballot-notice"></span>
+          </div>
+
+          <div class="ballot-controls">
+            <div class="field-group">
+              <label class="field-label" for="ballot-franchise">
+                Demo Franchise Selector <span class="label-tag">NOT AUTHENTICATION</span>
+              </label>
+              <select id="ballot-franchise" class="select-input">
+                <!-- Populated by app.js -->
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-ghost" id="ballot-reset">Reset Simulation</button>
+          </div>
+
+          <div class="ballot-feedback" id="ballot-feedback" role="status" aria-live="polite"></div>
+
+          <div class="ballot-grid" id="ballot-list">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- TAB PANEL 4: LOCKER ROOM, TELEGRAM & COMMISSIONER ADMIN -->
+        <div class="ops-panel ops-panel-locker" role="tabpanel" id="panel-locker" aria-labelledby="tab-locker" hidden>
+          <div class="locker-hero">
+            <img class="locker-img" src="./media/franchise-locker.png" alt="Luxury dark walnut and matte-black NWL franchise locker room corridor" loading="lazy" width="1280" height="720">
+            <div class="locker-overlay">
+              <span class="badge badge-editorial">NWL LOCKER ROOM</span>
+              <h3 class="sub-heading">Clubhouse, Telegram &amp; Commissioner Desk</h3>
+              <p>Where league culture lives — paired with honest boundaries on what is deferred for future backend integration.</p>
+            </div>
+          </div>
+
+          <div class="locker-cards">
+            <article class="ops-card">
+              <span class="badge badge-verified">CONFIRMED BASELINE</span>
+              <h4>Telegram — Primary League Chat</h4>
+              <p>
+                Official NWL trade banter, Sunday trash talk, waiver wire chaos, and commissioner announcements run in the private NWL Telegram group.
+              </p>
+              <p class="ops-muted">
+                <strong>Integration Status:</strong> No live Telegram API bridge or invite link is wired in this local nonproduction preview.
+              </p>
+            </article>
+
+            <article class="ops-card">
+              <span class="badge badge-simulated">DEFERRED / UNAVAILABLE</span>
+              <h4>Future Commissioner Admin Suite</h4>
+              <p>
+                Planned future capabilities pending backend authorization &amp; ratified constitution: official rulebook publishing, verified franchise auth, persistent ballot ledger, keeper lock enforcement, and live Sleeper sync adapter (Root League ID <code>1389361263867334656</code>).
+              </p>
+              <p class="ops-muted">
+                <strong>Current State:</strong> Read-only preview. Zero live writes or external network calls.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="network-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./media/network-crest.png" alt="" width="40" height="40" loading="lazy">
+        <div>
+          <p class="footer-title">NWL NETWORK — NUTSACK WEINER LEAGUE</p>
+          <p class="footer-sub">All Balls. No Mercy. · Nonproduction Creative Experience (cinematic-v1)</p>
+        </div>
+      </div>
+
+      <div class="footer-provenance">
+        <p><strong>Verified Sleeper Snapshot:</strong> <code>2026-12-25T07:04:45Z</code> (<code>2026-12-24 23:04 PT</code>) · Root League ID: <code>1389361263867334656</code></p>
+        <p><strong>Provenance Legend:</strong> <span class="badge badge-verified">VERIFIED SLEEPER DATA</span> <span class="badge badge-editorial">EDITORIAL ENTERTAINMENT</span> <span class="badge badge-simulated">SIMULATED / NON-PERSISTED</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
